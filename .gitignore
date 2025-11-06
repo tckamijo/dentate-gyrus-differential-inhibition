@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+
+# NEURON
+*.o
+*.c
+x86_64/
+*.mod
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Backup
+backup_*/
+
+# Temporary
+*.tmp
+*.bak
+*.log

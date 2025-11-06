@@ -41,77 +41,96 @@ This repository contains the complete code, data, and analyses for investigating
 ## 🗂️ Repository Structure
 
 ```
-src/
-├── experiments/          # Main experimental scripts
-│   ├── differential_inhibition_v2_0c.py  # Main successful model
-│   ├── bayesian_pattern_separation.py
-│   ├── differential_inhibition_v2_0b.py
-│   ├── differential_inhibition_v3_0w.py
-│   ├── differential_inhibition_v2.0c_jittered.py
-│   └── differential_inhibition_v2.0c_poisson.py
+dentate-gyrus-differential-inhibition/
+├── code/                       # All Python code
+│   ├── experiments/            # Main experimental scripts (6 files)
+│   │   ├── differential_inhibition_v2_0c.py  # ⭐ Main successful model
+│   │   ├── bayesian_pattern_separation.py
+│   │   ├── differential_inhibition_v2_0b.py
+│   │   ├── differential_inhibition_v3_0w.py
+│   │   ├── differential_inhibition_v2.0c_jittered.py
+│   │   └── differential_inhibition_v2.0c_poisson.py
+│   │
+│   ├── analysis/               # Statistical analysis (3 files)
+│   │   ├── statistical_analysis_complete.py
+│   │   └── create_jitter_dose_response.py
+│   │
+│   ├── visualization/          # Figure generation (3 files)
+│   │   ├── create_figures_1to4.py
+│   │   ├── create_figure5.py
+│   │   └── create_figure6.py
+│   │
+│   ├── models/                 # Model definitions (1 file)
+│   │   └── pd_decomposition_model.py
+│   │
+│   └── utils/                  # Utility functions (2 files)
+│       ├── spatial_pattern_generator.py
+│       └── diagnose_time_step_precision.py
 │
-├── analysis/            # Statistical analysis
-│   ├── statistical_analysis_complete.py
-│   └── create_jitter_dose_response.py
-│
-├── visualization/       # Figure generation
-│   ├── create_figures_1to4.py
-│   ├── create_figure5.py
-│   └── create_figure6.py
-│
-├── models/             # Model definitions
-│   └── pd_decomposition_model.py
-│
-├── utils/              # Utility functions
-│   ├── spatial_pattern_generator.py
-│   └── diagnose_time_step_precision.py
-│
-├── results/            # Experimental results (JSON)
-│   ├── phase1/
-│   ├── phase2/
+├── data/                       # Experimental results
+│   ├── phase1/                 # Parameter optimization results
+│   │   └── best_parameters.json
+│   │
+│   ├── phase2/                 # Main comparison results
 │   │   ├── v1.3_uniform/
-│   │   ├── v2.0c_differential_continuous/  # Main results
+│   │   │   └── bayesian_analysis_20251104_112433.json
+│   │   ├── v2.0c_differential_continuous/  # ⭐ Main results
+│   │   │   └── differential_inhibition_results_20251104_121624.json
 │   │   ├── v2.0b_differential_binary/
+│   │   │   └── differential_inhibition_results_20251104_142843.json
 │   │   └── v3.0w_differential_weighted/
-│   └── temporal_structure/
+│   │       └── differential_inhibition_results_20251104_150947.json
+│   │
+│   └── temporal_structure/     # Timing analysis results
+│       ├── differential_inhibition_jittered_results_20251105_065934.json
+│       └── poisson_results.json
 │
-└── figures/            # Generated figures (PNG + TIFF)
-    ├── main/           # Main manuscript figures
-    └── supplementary/  # Supplementary figures
+├── figures/                    # Generated figures
+│   ├── main/                   # Main manuscript figures (PNG + TIFF)
+│   │   ├── Figure1_Stage1_Fits_20251101_102736.png/.tiff
+│   │   ├── Figure2_TM_Comparison_20251101_102736.png/.tiff
+│   │   ├── Figure3_Weight_Transitions_20251101_102736.png/.tiff
+│   │   ├── Figure4_Phase2_Integration_20251101_102736.png/.tiff
+│   │   ├── Figure5_Burst_Inhibition.png/.tiff
+│   │   ├── Figure6_Differential_Inhibition.png/.tiff ⭐
+│   │   └── Supplementary_TM_Table_20251101_102736.png/.tiff
+│   │
+│   └── supplementary/          # Supplementary figures
+│       ├── comparison_comprehensive.png
+│       ├── jittered_results_summary_*.png
+│       └── V2.0C_Poisson_Results.png
+│
+├── docs/                       # Documentation (optional)
+├── README.md                   # This file
+├── LICENSE                     # MIT License
+├── requirements.txt            # Python dependencies
+└── .gitignore                  # Git ignore rules
 ```
 
 ## 🚀 Quick Start
 
-### Requirements
+### Installation
 
 ```bash
-pip install numpy scipy matplotlib pandas seaborn statsmodels
-pip install neuron  # NEURON simulator
+# Clone the repository
+git clone https://github.com/tckamijo/dentate-gyrus-differential-inhibition.git
+cd dentate-gyrus-differential-inhibition
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Install NEURON simulator (required)
+# See: https://www.neuron.yale.edu/neuron/download
 ```
 
-### Running the Main Analysis
+### Running Experiments
 
 ```bash
-# Run the successful differential inhibition model
-cd src/experiments
+# Run the main successful model (V2.0-C)
+cd code/experiments
 python differential_inhibition_v2_0c.py
 
-# Generate all figures
-cd ../visualization
-python create_figures_1to4.py
-python create_figure5.py
-python create_figure6.py
-
-# Perform statistical analysis
-cd ../analysis
-python statistical_analysis_complete.py
-```
-
-### Reproduce Key Results
-
-```bash
-# Phase 2 comparison (all 4 versions)
-cd src/experiments
+# Run all Phase 2 experiments
 python bayesian_pattern_separation.py          # V1.3 Uniform
 python differential_inhibition_v2_0c.py        # V2.0-C Differential ⭐
 python differential_inhibition_v2_0b.py        # V2.0-B Binary
@@ -122,17 +141,33 @@ python differential_inhibition_v2.0c_jittered.py
 python differential_inhibition_v2.0c_poisson.py
 ```
 
+### Generating Figures
+
+```bash
+cd code/visualization
+python create_figures_1to4.py    # Figures 1-4
+python create_figure5.py          # Figure 5 (Temporal structure)
+python create_figure6.py          # Figure 6 (Differential inhibition)
+```
+
+### Statistical Analysis
+
+```bash
+cd code/analysis
+python statistical_analysis_complete.py
+```
+
 ## 📈 Main Figures
 
 ### Figure 6: Differential Inhibition Mechanism
 
 ![Figure 6](figures/main/Figure6_Differential_Inhibition.png)
 
-Demonstrates the successful differential inhibition mechanism with:
-- A: Network architecture with 40%/20% inhibition
-- B: Raster plots showing improved pattern separation
-- C: Pattern Separation Index (PSI) comparison
-- D: Statistical validation (Cohen's d=0.867, p=0.0013)
+**Key components:**
+- **A**: Network architecture with 40%/20% inhibition
+- **B**: Raster plots showing improved pattern separation
+- **C**: Pattern Separation Index (PSI) comparison
+- **D**: Statistical validation (Cohen's d=0.867, p=0.0013)
 
 ### Figure 5: Temporal Structure Requirements
 
@@ -159,24 +194,32 @@ Shows the strict temporal precision requirement for differential inhibition to f
 - **Timing**: Sub-millisecond precision required
 - **Mechanism**: Activity-dependent differential recruitment
 
-### Pattern Separation Analysis
+### Analysis Metrics
 
-- **Similarity metric**: Normalized pattern overlap
-- **Input similarity**: 80% (challenging separation task)
 - **Pattern Separation Index (PSI)**: 
   ```
   PSI = (Input_Similarity - Output_Similarity) / Input_Similarity
   ```
+- **Statistical tests**: Wilcoxon signed-rank test (paired data)
+- **Effect size**: Cohen's d
+- **Multiple comparisons**: Bonferroni correction
 
-## 📊 Data Availability
+## 📊 Data Format
 
-All experimental results are provided as JSON files in the `results/` directory:
+All experimental results are stored as JSON files in `data/`:
 
-- **Phase 1**: Parameter optimization results
-- **Phase 2**: Main comparison between inhibition schemes
-- **Temporal structure**: Jitter and Poisson spike train analyses
-
-Figure files are available in both PNG (screen viewing) and TIFF (publication-ready, LZW compressed).
+```json
+{
+  "parameters": {...},
+  "results": {
+    "input_similarity": 0.8,
+    "output_similarity": 0.707,
+    "psi": 0.116,
+    "trials": [...]
+  },
+  "statistics": {...}
+}
+```
 
 ## 🛠️ Technical Details
 
@@ -187,12 +230,13 @@ Figure files are available in both PNG (screen viewing) and TIFF (publication-re
 - **Trials per condition**: 100
 - **Temperature**: 35°C (physiological)
 
-### Statistical Analysis
+### Software Dependencies
 
-- **Multiple comparisons**: Bonferroni correction
-- **Effect size**: Cohen's d
-- **Statistical tests**: Wilcoxon signed-rank test (paired data)
-- **Significance threshold**: α = 0.05
+- Python 3.8+
+- NEURON 8.0+ (simulator)
+- NumPy, SciPy (numerical computing)
+- Matplotlib, Seaborn (visualization)
+- Pandas, Statsmodels (statistical analysis)
 
 ## 📝 Citation
 
@@ -203,7 +247,8 @@ If you use this code or data, please cite:
   title={Computational Limits of Differential Lateral Inhibition for Pattern Separation},
   author={Tadanobu Chuyo Kamijo},
   journal={In preparation},
-  year={2025}
+  year={2025},
+  url={https://github.com/tckamijo/dentate-gyrus-differential-inhibition}
 }
 ```
 
@@ -223,17 +268,9 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - Python scientific computing stack (NumPy, SciPy, Matplotlib)
 - Statistical analysis tools (statsmodels, pandas)
 
-## 🔗 Related Publications
+## 🔗 Related Work
 
-- Yoshimura & Jessell (1990). Primary afferent-evoked synaptic responses and slow potential generation in rat substantia gelatinosa neurons in vitro. *J Neurophysiol*, 62(1), 96-108.
-- Tsodyks et al. (1998). The neural code between neocortical pyramidal neurons depends on neurotransmitter release probability. *PNAS*, 95(7), 3948-3993.
-
-## 📚 Documentation
-
-For detailed documentation, see:
-- [Quick Start Guide](docs/QUICK_START_GUIDE.md)
-- [Complete Results Summary](docs/COMPLETE_RESULTS_SUMMARY.md)
-- [Differential Inhibition Analysis](docs/DIFFERENTIAL_INHIBITION_ANALYSIS.md)
+For related research on hippocampal pattern separation and synaptic integration, see our other repositories and publications.
 
 ---
 
