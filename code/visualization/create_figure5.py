@@ -36,12 +36,12 @@ def tsodyks_markram_irregular(spike_times, tau_rec, tau_facil, U):
         responses.append(response)
         
         R = R - u * R
-        u = u - u
-        
+        u = u + U * (1.0 - u)   # facilitation accumulation (FIX: was buggy `u = u - u`)
+
         if i < len(spike_times) - 1:
             dt = spike_times[i+1] - t
             R = R + (1 - R) * (1 - np.exp(-dt / tau_rec))
-            u = u + U * (1 - u) * (1 - np.exp(-dt / tau_facil))
+            u = U + (u - U) * np.exp(-dt / tau_facil)   # decay toward U (FIX: was recover-from-zero)
     
     return np.array(responses)
 
